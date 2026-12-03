@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>One-time setup — Battery Return Management</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="login-view">
+    <div class="login-card" style="max-width:520px">
+      <div class="login-brand">
+        <div class="logo" aria-hidden="true">🔐</div>
+        <h1>One-time account setup</h1>
+        <p>Create the passwords for the Admin and 3 staff accounts.</p>
+      </div>
+      <div id="setupMsg" class="alert" hidden role="alert"></div>
+      <form id="setupForm" autocomplete="off" novalidate>
+        <label for="sKey">Setup key <span class="muted small">(the SETUP_KEY you added in Netlify)</span></label>
+        <input id="sKey" type="password" autocomplete="off" required>
+        <label for="pw_admin">Admin password</label>
+        <input id="pw_admin" data-acc="admin" type="password" autocomplete="new-password">
+        <label for="pw_staff1">Staff 1 password</label>
+        <input id="pw_staff1" data-acc="staff1" type="password" autocomplete="new-password">
+        <label for="pw_staff2">Staff 2 password</label>
+        <input id="pw_staff2" data-acc="staff2" type="password" autocomplete="new-password">
+        <label for="pw_staff3">Staff 3 password</label>
+        <input id="pw_staff3" data-acc="staff3" type="password" autocomplete="new-password">
+        <p class="muted small">Min 8 characters with at least one letter and one number. Passwords are hashed on the server — they are never stored in plain text. You can leave an account blank to set it later.</p>
+        <button id="setupBtn" class="btn btn-primary btn-block" type="submit">Create accounts</button>
+      </form>
+      <p class="muted small center">After this works: delete the <code>SETUP_KEY</code> variable in Netlify. This page then stops working. <a href="/">Go to sign in →</a></p>
+    </div>
+  </section>
+  <script src="setup.js"></script>
+</body>
+</html>

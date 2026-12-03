@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f1b3d">
+  <title>Battery Return Management</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="progress" class="progress" hidden></div>
+
+  <!-- ===== Sign-in screen ===== -->
+  <section id="loginView" class="login-view" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="logo" aria-hidden="true">⚡</div>
+        <h1 id="loginBrand">Battery Return Management</h1>
+        <p>Sign in to manage battery returns</p>
+      </div>
+      <div id="loginNotice" class="alert alert-error" hidden role="alert"></div>
+      <form id="loginForm" autocomplete="on" novalidate>
+        <label for="loginUser">Username</label>
+        <input id="loginUser" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. admin, staff1" required>
+        <label for="loginPass">Password</label>
+        <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+        <button id="loginBtn" class="btn btn-primary btn-block" type="submit">Sign in</button>
+      </form>
+      <p class="muted small center">Forgot your password? Ask the admin to reset it.</p>
+    </div>
+  </section>
+
+  <!-- ===== Application shell ===== -->
+  <div id="appView" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="side-brand">
+        <div class="logo" aria-hidden="true">⚡</div>
+        <div>
+          <div id="brandName" class="brand-name">Battery Returns</div>
+          <div id="brandTag" class="brand-tag">Return Management System</div>
+        </div>
+      </div>
+      <nav id="nav" class="nav"></nav>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" data-act="toggleNav" aria-label="Open menu" id="menuBtn"></button>
+        <div class="topbar-title" id="pageTitle">Dashboard</div>
+        <div class="topbar-right">
+          <span id="syncInfo" class="muted small hide-mobile"></span>
+          <button class="icon-btn" data-act="refresh" id="refreshBtn" aria-label="Refresh data" title="Refresh from Google Sheets"></button>
+          <div class="bell-wrap">
+            <button class="icon-btn" data-act="toggleBell" id="bellBtn" aria-label="Notifications" aria-haspopup="true"></button>
+            <span id="bellCount" class="bell-count" hidden>0</span>
+            <div id="bellPanel" class="bell-panel" hidden></div>
+          </div>
+          <button class="icon-btn" data-act="toggleTheme" id="themeBtn" aria-label="Toggle light / dark mode"></button>
+          <div class="user-chip"><span id="userName">—</span><small id="userRole"></small></div>
+        </div>
+      </header>
+      <main id="main" class="content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <noscript><p style="padding:2rem">JavaScript is required to use this application.</p></noscript>
+  <script src="vendor/xlsx.mini.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
