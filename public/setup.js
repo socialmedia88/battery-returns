@@ -12,7 +12,7 @@
     form.querySelectorAll('[data-acc]').forEach((i) => { if (i.value) passwords[i.dataset.acc] = i.value; });
     btn.disabled = true; btn.textContent = 'Creating…';
     try {
-      const res = await fetch('/api', {
+      const res = await fetch('/.netlify/functions/api', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'bms' },
         body: JSON.stringify({ action: 'bootstrap', payload: { setupKey: document.getElementById('sKey').value, passwords } })

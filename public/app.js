@@ -106,7 +106,7 @@ async function api(action, payload, timeoutMs) {
   progress(1);
   let res;
   try {
-    res = await fetch('/api', {
+    res = await fetch('/.netlify/functions/api', {
       method: 'POST', credentials: 'same-origin', signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'bms' },
       body: JSON.stringify({ action, payload: payload || {} })
